@@ -1,0 +1,59 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    name: JSON data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Check schemas against the JSON Schema metaschema
+        run: uvx --from check-jsonschema==0.40.0 check-jsonschema --check-metaschema walls.schema.json portland.schema.json
+      - name: Validate walls.json
+        run: uvx --from check-jsonschema==0.40.0 check-jsonschema --schemafile walls.schema.json walls.json
+      - name: Validate portland.json
+        run: uvx --from check-jsonschema==0.40.0 check-jsonschema --schemafile portland.schema.json portland.json
+
+  cli:
+    name: cli (Rust)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: cli
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+
+  web:
+    name: web (JavaScript)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --watchAll=false
+        env:
+          CI: true

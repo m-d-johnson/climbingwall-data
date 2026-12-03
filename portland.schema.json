@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Portland routes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "Climb Name": { "type": "string" },
+      "Grade": { "type": "string" },
+      "Location": { "type": "string" },
+      "Description": { "type": "string" }
+    },
+    "required": ["Climb Name", "Grade", "Location", "Description"],
+    "additionalProperties": false
+  }
+}
