@@ -1,38 +1,52 @@
-.App {
-  text-align: center;
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.main-table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.main-table th,
+.main-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.main-table th {
+  background-color: #f2f2f2;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.main-table tr:nth-child(3n + 1) {
+  background-color: #ffcccb; /* pale pink */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.main-table tr:nth-child(3n + 2) {
+  background-color: #ffffff; /* white */
+}
+
+.main-table tr:nth-child(3n + 3) {
+  background-color: #add8e6; /* pale blue */
+}
+
+.hidden {
+  display: none;
+}
+
+.sub-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.sub-table th,
+.sub-table td {
+  border: 1px solid #ddd;
+  padding: 4px;
+}
+
+.sub-table th {
+  background-color: #e0e0e0;
 }
