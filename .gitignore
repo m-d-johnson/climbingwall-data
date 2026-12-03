@@ -1,2 +1,18 @@
+# OS / editor
 .DS_Store
 *.code-workspace
+.idea/
+.vscode/
+
+# Rust (cli/)
+target/
+
+# Node (web/)
+node_modules/
+build/
+coverage/
+*.log
+
+# Local environment / secrets
+.env
+.env.*
