@@ -1,0 +1,52 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+.main-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.main-table th,
+.main-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.main-table th {
+  background-color: #f2f2f2;
+  cursor: pointer;
+}
+
+.main-table tr:nth-child(3n + 1) {
+  background-color: #ffcccb; /* pale pink */
+}
+
+.main-table tr:nth-child(3n + 2) {
+  background-color: #ffffff; /* white */
+}
+
+.main-table tr:nth-child(3n + 3) {
+  background-color: #add8e6; /* pale blue */
+}
+
+.hidden {
+  display: none;
+}
+
+.sub-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.sub-table th,
+.sub-table td {
+  border: 1px solid #ddd;
+  padding: 4px;
+}
+
+.sub-table th {
+  background-color: #e0e0e0;
+}
