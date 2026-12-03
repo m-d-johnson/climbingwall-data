@@ -61,7 +61,7 @@
     "facilities": {
       "type": "object",
       "properties": {
-        "parking": { "type": ["boolean", "null"] },
+        "parking": { "type": ["boolean"] },
         "lgbtq_group": { "type": ["boolean", "null"] },
         "womens_group": { "type": ["boolean", "null"] },
         "step_free_venue": { "type": ["boolean", "null"] },
@@ -72,7 +72,8 @@
         "cycle_storage": { "type": "string" },
         "gear_shop": { "type": ["boolean", "null"] },
         "cafe": { "type": "string" }
-      }
+      },
+      "required": ["parking"]
     },
     "opening_times": {
       "type": "object",
@@ -182,9 +183,9 @@
     "types_of_climbing": {
       "type": "object",
       "properties": {
-        "bouldering": { "type": ["boolean", "null"] },
-        "top_rope": { "type": ["boolean", "null"] },
-        "lead": { "type": ["boolean", "null"] }
+        "bouldering": { "type": ["boolean"] },
+        "top_rope": { "type": ["boolean"] },
+        "lead": { "type": ["boolean"] }
       }
     },
     "equipment_hire": {

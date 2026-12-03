@@ -1,0 +1,74 @@
+[
+  {
+    "Climb Name": "Braer Rabbit",
+    "Grade": "4",
+    "Location": "Battleship Back Cliff",
+    "Description": "Ideal for beginners with straightforward route"
+  },
+  {
+    "Climb Name": "Bee Mine",
+    "Grade": "4c",
+    "Location": "Battleship Back Cliff",
+    "Description": "Fun climb with some tricky sections"
+  },
+  {
+    "Climb Name": "Amazonia",
+    "Grade": "4c",
+    "Location": "The Cuttings - Main Cliff",
+    "Description": "Popular inland crag with a variety of easier routes"
+  },
+  {
+    "Climb Name": "Electric Orange",
+    "Grade": "4a",
+    "Location": "The Cuttings",
+    "Description": "Interesting route with a mix of holds"
+  },
+  {
+    "Climb Name": "Wedge Traverse",
+    "Grade": "3",
+    "Location": "Longstone Ope - The Wedge Area",
+    "Description": "Good warm-up route with some bouldering"
+  },
+  {
+    "Climb Name": "Wedge Arete",
+    "Grade": "4",
+    "Location": "Longstone Ope - The Wedge Area",
+    "Description": "Intermediate climb, good warm-up before harder routes"
+  },
+  {
+    "Climb Name": "Coral Sea",
+    "Grade": "4",
+    "Location": "Blacknor North",
+    "Description": "Solid beginner climb with good footwork"
+  },
+  {
+    "Climb Name": "Northern Light",
+    "Grade": "4a",
+    "Location": "Blacknor North",
+    "Description": "Consistent grade 4a climb with good views"
+  },
+  {
+    "Climb Name": "Pipster",
+    "Grade": "4",
+    "Location": "Blacknor Central",
+    "Description": "Good introductory climb with solid placements"
+  },
+  {
+    "Climb Name": "China in Your Hands",
+    "Grade": "4a",
+    "Location": "Blacknor South",
+    "Description": "Consistent climb with good holds and foot placements"
+  },
+  {
+    "Climb Name": "Croak Face",
+    "Grade": "4a",
+    "Location": "Cheyne Weares",
+    "Description": "Short, technical climb suitable for new climbers"
+  },
+  {
+    "Climb Name": "Mudskipper",
+    "Grade": "4",
+    "Location": "Coastguard South",
+    "Description": "A bit challenging for grade 4, but rewarding"
+  }
+]
