@@ -1,0 +1,5 @@
+/target
+.idea/
+.DS_Store
+# fetched at runtime from the data repo
+walls.json
