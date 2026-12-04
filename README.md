@@ -2,7 +2,7 @@
 
 I found myself having to come up with a list of climbing walls in my area(s), then had to do it again. Then I had two lists that weren't in sync. This is a means to have a single source of truth for what I wanted to do.
 
-The repository holds a hand-maintained JSON dataset of indoor climbing walls (mostly London and the South East, plus a few in Lancashire/Cumbria), a JSON Schema that describes it, and two small tools that read it:
+The repository holds a hand-maintained JSON dataset of indoor climbing walls (mostly London and the South East, plus a few elsewhere in England: Hereford and Lancashire/Cumbria), a JSON Schema that describes it, and two small tools that read it:
 
 - **`web/`**, a React + d3 page that renders the walls as a table.
 - **`cli/`**, a Rust command-line tool (`walldata`) that prints a short contact summary for each wall.
