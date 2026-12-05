@@ -1,42 +1,35 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "array",
-  "properties": {
-    "walls": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "name": { "type": "string" },
-          "address": { "$ref": "#/definitions/address" },
-          "location": { "$ref": "#/definitions/location" },
-          "facilities": { "$ref": "#/definitions/facilities" },
-          "opening_times": { "$ref": "#/definitions/opening_times" },
-          "transport_links": { "$ref": "#/definitions/transport_links" },
-          "contact_details": { "$ref": "#/definitions/contact_details" },
-          "types_of_climbing": { "$ref": "#/definitions/types_of_climbing" },
-          "equipment_hire": { "$ref": "#/definitions/equipment_hire" },
-          "entry_prices": { "$ref": "#/definitions/entry_prices" },
-          "social_media": { "$ref": "#/definitions/social_media" }
-        },
-        "required": [
-          "name",
-          "address",
-          "location",
-          "facilities",
-          "opening_times",
-          "transport_links",
-          "contact_details",
-          "types_of_climbing",
-          "equipment_hire",
-          "entry_prices",
-          "social_media"
-        ]
-      }
-    }
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string" },
+      "address": { "$ref": "#/definitions/address" },
+      "location": { "$ref": "#/definitions/location" },
+      "facilities": { "$ref": "#/definitions/facilities" },
+      "opening_times": { "$ref": "#/definitions/opening_times" },
+      "transport_links": { "$ref": "#/definitions/transport_links" },
+      "contact_details": { "$ref": "#/definitions/contact_details" },
+      "types_of_climbing": { "$ref": "#/definitions/types_of_climbing" },
+      "equipment_hire": { "$ref": "#/definitions/equipment_hire" },
+      "entry_prices": { "$ref": "#/definitions/entry_prices" },
+      "social_media": { "$ref": "#/definitions/social_media" }
+    },
+    "required": [
+      "name",
+      "address",
+      "location",
+      "facilities",
+      "opening_times",
+      "transport_links",
+      "contact_details",
+      "types_of_climbing",
+      "equipment_hire",
+      "entry_prices",
+      "social_media"
+    ]
   },
-  "required": ["walls"],
-  "additionalProperties": false,
   "definitions": {
     "address": {
       "type": "object",
@@ -61,7 +54,7 @@
     "facilities": {
       "type": "object",
       "properties": {
-        "parking": { "type": ["boolean"] },
+        "parking": { "type": ["boolean", "null"] },
         "lgbtq_group": { "type": ["boolean", "null"] },
         "womens_group": { "type": ["boolean", "null"] },
         "step_free_venue": { "type": ["boolean", "null"] },
@@ -183,9 +176,9 @@
     "types_of_climbing": {
       "type": "object",
       "properties": {
-        "bouldering": { "type": ["boolean"] },
-        "top_rope": { "type": ["boolean"] },
-        "lead": { "type": ["boolean"] }
+        "bouldering": { "type": ["boolean", "null"] },
+        "top_rope": { "type": ["boolean", "null"] },
+        "lead": { "type": ["boolean", "null"] }
       }
     },
     "equipment_hire": {
