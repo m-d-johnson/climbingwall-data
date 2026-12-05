@@ -21,6 +21,8 @@ jobs:
         run: uvx --from check-jsonschema==0.40.0 check-jsonschema --schemafile walls.schema.json walls.json
       - name: Validate portland.json
         run: uvx --from check-jsonschema==0.40.0 check-jsonschema --schemafile portland.schema.json portland.json
+      - name: Schema tests (valid and invalid fixtures)
+        run: tests/check-schemas.sh
 
   cli:
     name: cli (Rust)
@@ -38,6 +40,7 @@ jobs:
           workspaces: cli
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
 
   web:
     name: web (JavaScript)

@@ -86,7 +86,8 @@ Add an object to the top-level array in `walls.json`. Copy an existing entry so 
 | `portland.schema.json` | JSON Schema for `portland.json`. |
 | `web/` | React + d3 table viewer (Create React App). Entry point: `web/src/App.js`. |
 | `cli/` | Rust tool `walldata`. Entry point: `cli/src/main.rs`. |
-| `.github/workflows/lint.yml` | CI: schema validation, rustfmt/clippy, ESLint and the web tests. |
+| `tests/` | `check-schemas.sh` and the synthetic valid/invalid fixtures it checks the schemas against. |
+| `.github/workflows/lint.yml` | CI: schema validation and schema tests, rustfmt/clippy and the CLI tests, ESLint and the web tests. |
 
 ## Development
 
@@ -95,17 +96,20 @@ Add an object to the top-level array in `walls.json`. Copy an existing entry so 
 uvx check-jsonschema --check-metaschema walls.schema.json portland.schema.json
 uvx check-jsonschema --schemafile walls.schema.json walls.json
 uvx check-jsonschema --schemafile portland.schema.json portland.json
+tests/check-schemas.sh               # schemas accept the data and tests/schema/valid/, reject tests/schema/invalid/
 
 # web/
 cd web
 npm ci
 npm run lint                         # ESLint (flat config: web/eslint.config.mjs)
 CI=true npm test -- --watchAll=false # Jest via react-scripts
+CI=true npm test -- --watchAll=false --coverage # with a coverage report
 
 # cli/
 cd cli
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
+cargo test                           # unit tests, plus a check that every wall in ../walls.json renders
 ```
 
 The same checks run in GitHub Actions on every push to `main` and on every pull request.

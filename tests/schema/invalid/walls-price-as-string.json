@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Example Climbing Centre",
+    "address": {
+      "street_address": "1 Example Road",
+      "locality": "",
+      "city": "Exampleton",
+      "postcode": "EX1 1AA"
+    },
+    "location": {
+      "latitude": "51.5",
+      "longitude": "-0.1",
+      "open_street_map_uri": "",
+      "google_maps_uri": ""
+    },
+    "facilities": {
+      "parking": null,
+      "lgbtq_group": null,
+      "womens_group": null,
+      "step_free_venue": true,
+      "gender_neutral_changing": null,
+      "gender_neutral_toilets": null,
+      "single_occupancy_showers": null,
+      "single_occupancy_changing": null,
+      "cycle_storage": "",
+      "gear_shop": false,
+      "cafe": ""
+    },
+    "opening_times": {
+      "opening_hours_vary_during_school_holidays": false,
+      "monday": {
+        "open": "09:00",
+        "close": "22:00",
+        "peak_hours_start": "",
+        "peak_hours_end": ""
+      },
+      "tuesday": {
+        "open": "09:00",
+        "close": "22:00",
+        "peak_hours_start": "",
+        "peak_hours_end": ""
+      },
+      "wednesday": {
+        "open": "09:00",
+        "close": "22:00",
+        "peak_hours_start": "",
+        "peak_hours_end": ""
+      },
+      "thursday": {
+        "open": "09:00",
+        "close": "22:00",
+        "peak_hours_start": "",
+        "peak_hours_end": ""
+      },
+      "friday": {
+        "open": "09:00",
+        "close": "22:00",
+        "peak_hours_start": "",
+        "peak_hours_end": ""
+      },
+      "saturday": {
+        "open": "09:00",
+        "close": "22:00",
+        "peak_hours_start": "",
+        "peak_hours_end": ""
+      },
+      "sunday": {
+        "open": "09:00",
+        "close": "22:00",
+        "peak_hours_start": "",
+        "peak_hours_end": ""
+      }
+    },
+    "transport_links": {
+      "nearest_tube_station": {
+        "name": "",
+        "walking_distance_metres": "",
+        "station_is_step_free": ""
+      },
+      "nearest_mainline_rail": {
+        "name": "",
+        "walking_distance": "",
+        "station_is_step_free": ""
+      },
+      "nearest_step_free_public_transport": {
+        "name": "",
+        "walking_distance": ""
+      }
+    },
+    "contact_details": {
+      "telephone": "",
+      "email": "",
+      "website": "https://example.test"
+    },
+    "types_of_climbing": {
+      "bouldering": true,
+      "top_rope": null,
+      "lead": false
+    },
+    "equipment_hire": {
+      "harness": null,
+      "harness_price": 0.0,
+      "belay_device": null,
+      "belay_device_price": 0.0,
+      "shoes": true,
+      "shoes_price": 4.0,
+      "chalk_bag": null,
+      "chalk_bag_price": 0.0
+    },
+    "entry_prices": {
+      "single_climb_adult_peak": "15.00",
+      "single_climb_adult_off_peak": 12.0,
+      "single_climb_concession": 11.0
+    },
+    "social_media": {
+      "instagram": "",
+      "facebook": "",
+      "twitter": "",
+      "you_tube": "",
+      "tik_tok": ""
+    }
+  }
+]
