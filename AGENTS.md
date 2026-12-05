@@ -46,8 +46,11 @@ CRA's Jest can't parse it); the CLI has none.
   `https://raw.githubusercontent.com/m-d-johnson/climbingwall-data/main/walls.json` (hard-coded
   in `web/src/App.js` and `cli/src/main.rs`), so data changes only show in the tools after they
   merge to `main`. To try local edits, change that URL temporarily.
-- **Run `cargo run` from `cli/`, not the root:** it downloads `walls.json` into the current
-  directory, so from the root it overwrites the dataset with `main`'s copy.
+- **Run the CLI from `cli/` (`cargo run`), never with the root as the working directory** (for
+  example `cargo run --manifest-path cli/Cargo.toml` or `cli/target/debug/walldata`): it downloads
+  `walls.json` into the current directory, so from the root it overwrites the dataset with
+  `main`'s copy. In `cli/` the downloaded copy is git-ignored. (Plain `cargo run` from the root
+  just fails: there is no `Cargo.toml` there.)
 - Rust is formatted with rustfmt and must be clippy-clean with `-D warnings`; JavaScript must pass
   ESLint with no warnings.
 - Commit messages: short imperative sentences (`Add lint CI: …`, `Format cli with rustfmt`),
