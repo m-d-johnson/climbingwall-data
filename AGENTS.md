@@ -13,7 +13,8 @@ table (`web/`) and a Rust CLI (`cli/`, binary `walldata`).
 | `portland.json`, `portland.schema.json` | Portland (Dorset) sport/trad routes and their schema |
 | `web/` | Create React App + d3 table viewer; entry point `web/src/App.js`, ESLint flat config `web/eslint.config.mjs` |
 | `cli/` | Rust 2021 crate `walldata`; entry point `cli/src/main.rs` |
-| `.github/workflows/lint.yml` | CI: schema validation, rustfmt/clippy, ESLint and the web tests |
+| `tests/` | `check-schemas.sh` and the valid/invalid schema fixtures |
+| `.github/workflows/lint.yml` | CI: schema validation and schema tests, rustfmt/clippy and cargo test, ESLint and the web tests |
 
 ## Build, test, lint
 
@@ -24,17 +25,23 @@ The same checks CI runs, from the repository root:
 uvx --from check-jsonschema==0.40.0 check-jsonschema --check-metaschema walls.schema.json portland.schema.json
 uvx --from check-jsonschema==0.40.0 check-jsonschema --schemafile walls.schema.json walls.json
 uvx --from check-jsonschema==0.40.0 check-jsonschema --schemafile portland.schema.json portland.json
+tests/check-schemas.sh   # metaschema check; schemas accept walls.json/portland.json and tests/schema/valid/*, reject every tests/schema/invalid/* fixture (needs uvx; override with CHECK_JSONSCHEMA="check-jsonschema")
 
 # web/ (CI uses Node 20)
 cd web && npm ci && npm run lint && CI=true npm test -- --watchAll=false
+cd web && CI=true npm test -- --watchAll=false --coverage   # the same tests with a coverage report (not in CI)
 
 # cli/ (stable Rust with rustfmt and clippy)
-cd cli && cargo fmt --check && cargo clippy --all-targets -- -D warnings
+cd cli && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
 `npm run build` (in `web/`) makes a production build in `web/build/`; `npm start` is the dev
-server on port 3000. Tests: one Jest smoke test in `web/src/App.test.js` (d3 is mocked because
-CRA's Jest can't parse it); the CLI has none.
+server on port 3000. Tests: Jest tests in `web/src/*.test.js`. The table logic is in
+`web/src/wallTable.js`. d3 is not mocked: `jest.transformIgnorePatterns` in `package.json` lets
+Jest transpile d3's ESM packages. The CLI has unit tests in `cli/src/main.rs`, including one that
+renders every wall in the root `walls.json` via `include_str!`, so data edits can fail
+`cargo test`. Schema tests are in `tests/check-schemas.sh`, with synthetic fixtures under
+`tests/schema/{valid,invalid}/` named `<schema>[-case].json`.
 
 ## Conventions
 
@@ -42,6 +49,8 @@ CRA's Jest can't parse it); the CLI has none.
   `location`, `facilities`, `opening_times`, `transport_links`, `contact_details`,
   `types_of_climbing`, `equipment_hire`, `entry_prices`, `social_media`). Unknown booleans are
   `null`, unknown strings `""`; prices are numbers. Validate against the schema afterwards.
+  `walls.schema.json` validates each array item; `parking` and the `types_of_climbing` flags may
+  be `null`.
 - Both tools read `walls.json` from
   `https://raw.githubusercontent.com/m-d-johnson/climbingwall-data/main/walls.json` (hard-coded
   in `web/src/App.js` and `cli/src/main.rs`), so data changes only show in the tools after they
