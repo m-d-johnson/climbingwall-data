@@ -61,15 +61,37 @@ describe("rowBackground", () => {
 
 describe("createOpeningTimesTable", () => {
   test("lists days Monday to Sunday whatever the key order", () => {
+    // Keys in reverse order, so every adjacent pair of days is checked.
     const html = createOpeningTimesTable({
       sunday: { open: "09:00", close: "18:00" },
-      monday: { open: "10:00", close: "22:00" },
+      saturday: { open: "09:00", close: "20:00" },
+      friday: { open: "10:00", close: "21:00" },
+      thursday: { open: "10:00", close: "22:00" },
       wednesday: { open: "06:30", close: "23:00" },
+      tuesday: { open: "10:00", close: "22:00" },
+      monday: { open: "10:00", close: "22:00" },
     });
 
     expect(bodyRows(html)).toEqual([
       ["Monday", "10:00", "22:00"],
+      ["Tuesday", "10:00", "22:00"],
       ["Wednesday", "06:30", "23:00"],
+      ["Thursday", "10:00", "22:00"],
+      ["Friday", "10:00", "21:00"],
+      ["Saturday", "09:00", "20:00"],
+      ["Sunday", "09:00", "18:00"],
+    ]);
+  });
+
+  test("skips days with no entry", () => {
+    const html = createOpeningTimesTable({
+      monday: { open: "10:00", close: "22:00" },
+      tuesday: null,
+      sunday: { open: "09:00", close: "18:00" },
+    });
+
+    expect(bodyRows(html)).toEqual([
+      ["Monday", "10:00", "22:00"],
       ["Sunday", "09:00", "18:00"],
     ]);
   });
